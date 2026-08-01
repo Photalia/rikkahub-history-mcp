@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+start_http.ps1
+start_hidden.vbs
+secrets/
+state/
+*.log
