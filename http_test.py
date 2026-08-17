@@ -1,3 +1,7 @@
+"""Live Streamable HTTP smoke test.
+
+Requires a running server and RIKKAHUB_HISTORY_TOKEN in the environment.
+"""
 import asyncio
 import os
 
@@ -11,14 +15,17 @@ async def main() -> None:
     token = os.environ["RIKKAHUB_HISTORY_TOKEN"]
     headers = {"Authorization": f"Bearer {token}"}
     timeout = httpx.Timeout(60, read=None)
-    async with httpx.AsyncClient(headers=headers, timeout=timeout) as http_client:
-        async with streamable_http_client(url, http_client=http_client) as (read, write, _):
-            async with ClientSession(read, write) as session:
-                await session.initialize()
-                tools = await session.list_tools()
-                print([tool.name for tool in tools.tools])
-                result = await session.call_tool("recent_conversations", {"limit": 2})
-                print(result.content[0].text[:400])
+    async with (
+        httpx.AsyncClient(headers=headers, timeout=timeout) as http_client,
+        streamable_http_client(url, http_client=http_client) as (read, write, _),
+        ClientSession(read, write) as session,
+    ):
+        await session.initialize()
+        tools = await session.list_tools()
+        print([tool.name for tool in tools.tools])
+        result = await session.call_tool("recent_conversations", {"limit": 2})
+        print(result.content[0].text[:400])
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
