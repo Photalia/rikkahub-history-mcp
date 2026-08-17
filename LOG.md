@@ -10,6 +10,7 @@
 - 保留 RikkaHub Web 無密碼相容模式，但 README 明確警告官方 Web API 在 JWT 關閉時的 LAN 暴露風險。
 - 發布版本升至 `0.2.0`；新增 `SECURITY.md`、10 項 unit tests、Dependabot 與 Ruff/Bandit/pip-audit 開發配置；本地檢查全數通過。
 - 已更新筆電實例並完成實機 smoke test：三個 tool 正常，未帶 MCP Bearer 的請求回傳 401，帶 Bearer 的 Streamable HTTP 端到端成功。
+- 安全加固版已推送 GitHub `main`，遠端 commit `56a858e7a210322ce8169da8a994132b5fd0dc62`。
 
 ## 2026-08-15
 
